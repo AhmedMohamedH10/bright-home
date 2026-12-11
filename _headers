@@ -1,31 +1,19 @@
-# Cloudflare Pages — كاش للملفات الثابتة (الخطوط والصور) عشان الزيارات التانية تفتح فورًا
+# Fonts never change: cache for a year
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Everything else: always check for a fresh version, so a publish shows up on a normal refresh
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/admin.html
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
 /assets/img/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache
 /assets/products/*
-  Cache-Control: public, max-age=86400
-
-# Always revalidate pages, CSS and JS so updates reach mobile right after a deploy
-/
-  Cache-Control: no-cache
-/index.html
-  Cache-Control: no-cache
-/admin.html
-  Cache-Control: no-cache
-/css/*
-  Cache-Control: no-cache
-/js/*
-  Cache-Control: no-cache
-
-# Always revalidate pages, CSS and JS so updates reach mobile right after a deploy
-/
-  Cache-Control: no-cache
-/index.html
-  Cache-Control: no-cache
-/admin.html
-  Cache-Control: no-cache
-/css/*
-  Cache-Control: no-cache
-/js/*
   Cache-Control: no-cache
