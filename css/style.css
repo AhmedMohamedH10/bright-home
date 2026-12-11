@@ -1475,3 +1475,19 @@ a,button,input,textarea,select,[role="button"]{touch-action:manipulation;-webkit
 .sc-fx>div:not(.fx-on) i{animation-play-state:paused!important}
 /* الدخان: الـ radial-gradient ناعم أصلًا، فمش محتاج blur بيتعاد حسابه مع كل تكبير */
 .fx-smoke i{-webkit-filter:none;filter:none}
+
+/* ===== تداخل الألوان بين الأقسام (Seams) =====
+   لون نهاية القسم اللي فوق = لون بداية القسم اللي تحته، فبيدوّبوا في بعض من غير حد حاد.
+   لتعديل اللون: غيّر --seam-t (أعلى القسم) و --seam-b (أسفل القسم). */
+.scent{--seam-h:clamp(110px,22vh,260px);--seam-t:#073b78;--seam-b:#06241f}
+.scent-stage::before,.scent-stage::after{content:"";position:absolute;left:0;right:0;height:var(--seam-h);z-index:1;pointer-events:none}
+.scent-stage::before{top:0;background:linear-gradient(180deg,var(--seam-t) 0%,color-mix(in srgb,var(--seam-t) 60%,transparent) 35%,color-mix(in srgb,var(--seam-t) 20%,transparent) 70%,transparent 100%)}
+.scent-stage::after{bottom:0;background:linear-gradient(0deg,var(--seam-b) 0%,color-mix(in srgb,var(--seam-b) 60%,transparent) 35%,color-mix(in srgb,var(--seam-b) 20%,transparent) 70%,transparent 100%)}
+#scents{--seam-t:#073b78;--seam-b:#06241f}
+#dish2{--seam-t:#06241f;--seam-b:#07180e}
+#dish4,#dish20{--seam-t:#07180e;--seam-b:#07180e}
+#dish5{--seam-t:#07180e;--seam-b:#07182a}
+#fabric{--seam-t:#07182a;--seam-b:#041a38}
+/* القصة والمنتجات: نفس الفكرة من ناحيتهم */
+.story{box-shadow:inset 0 -1px 0 #073b78}
+.products{background:linear-gradient(180deg,#041a38 0%,#0a54a0 30%,#1273bd 62%,#0a54a0 100%)}

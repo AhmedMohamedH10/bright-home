@@ -158,10 +158,10 @@ const PRODUCTS = [
   "hue": "#ffe45e",
   "cls": "",
   "img": {
-   "src": "assets/products/nmxi7nuqk.webp",
-   "w": 767,
+   "src": "assets/products/g10l.webp",
+   "w": 640,
    "h": 900,
-   "mw": 545
+   "mw": 448
   },
   "variants": [
    {
@@ -180,10 +180,10 @@ const PRODUCTS = [
     "pack": 1,
     "unit": "جركن",
     "img": {
-     "src": "assets/products/nmxi7ouqj.webp",
-     "w": 767,
+     "src": "assets/products/y10l.webp",
+     "w": 640,
      "h": 900,
-     "mw": 545
+     "mw": 448
     }
    }
   ]
