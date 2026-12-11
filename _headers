@@ -5,3 +5,27 @@
   Cache-Control: public, max-age=604800
 /assets/products/*
   Cache-Control: public, max-age=86400
+
+# Always revalidate pages, CSS and JS so updates reach mobile right after a deploy
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/admin.html
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
+
+# Always revalidate pages, CSS and JS so updates reach mobile right after a deploy
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/admin.html
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
